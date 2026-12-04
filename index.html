@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homework Buddy — Your Smart Study Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>Homework Buddy</h2>
+            </div>
+            <button class="close-sidebar" id="closeSidebar" aria-label="Close sidebar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link active" data-view="dashboard">
+                <i class="fas fa-th-large"></i><span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-link" data-view="all">
+                <i class="fas fa-list"></i><span>All Homework</span>
+            </a>
+            <a href="#" class="nav-link" data-view="today">
+                <i class="fas fa-calendar-day"></i><span>Today's Homework</span>
+            </a>
+            <a href="#" class="nav-link" data-view="upcoming">
+                <i class="fas fa-clock"></i><span>Upcoming</span>
+            </a>
+            <a href="#" class="nav-link" data-view="pending">
+                <i class="fas fa-hourglass-half"></i><span>Pending</span>
+            </a>
+            <a href="#" class="nav-link" data-view="completed">
+                <i class="fas fa-check-circle"></i><span>Completed</span>
+            </a>
+            <a href="#" class="nav-link" data-view="overdue">
+                <i class="fas fa-exclamation-triangle"></i><span>Overdue</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i><span>Dark Mode</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <header class="page-header">
+            <div class="header-content">
+                <h1 id="pageTitle">Dashboard</h1>
+                <button class="btn btn-primary" id="addHomeworkBtn">
+                    <i class="fas fa-plus"></i><span>Add Homework</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard View -->
+        <section id="dashboardView" class="view-section active">
+            <div class="summary-cards">
+                <div class="summary-card card-purple">
+                    <div class="card-icon"><i class="fas fa-book"></i></div>
+                    <div class="card-info"><h3 id="totalCount">0</h3><p>Total Homework</p></div>
+                </div>
+                <div class="summary-card card-orange">
+                    <div class="card-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="card-info"><h3 id="pendingCount">0</h3><p>Pending</p></div>
+                </div>
+                <div class="summary-card card-green">
+                    <div class="card-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="card-info"><h3 id="completedCount">0</h3><p>Completed</p></div>
+                </div>
+                <div class="summary-card card-red">
+                    <div class="card-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="card-info"><h3 id="overdueCount">0</h3><p>Overdue</p></div>
+                </div>
+                <div class="summary-card card-blue">
+                    <div class="card-icon"><i class="fas fa-calendar-day"></i></div>
+                    <div class="card-info"><h3 id="todayCount">0</h3><p>Due Today</p></div>
+                </div>
+                <div class="summary-card card-yellow">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="card-info"><h3 id="completionPercentage">0%</h3><p>Completion Rate</p></div>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <h2>Overall Progress</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width:0%">
+                        <span id="progressText">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subject-progress">
+                <h2>Subject-wise Completion</h2>
+                <div id="subjectProgressContainer" class="subject-cards"></div>
+            </div>
+        </section>
+
+        <!-- Homework List View -->
+        <section id="homeworkListView" class="view-section">
+            <div class="filters-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search homework by title...">
+                </div>
+                <div class="filter-controls">
+                    <select id="subjectFilter" class="filter-select">
+                        <option value="">All Subjects</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Science">Science</option>
+                        <option value="English">English</option>
+                        <option value="Social Studies">Social Studies</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <select id="statusFilter" class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                    <select id="sortBy" class="filter-select">
+                        <option value="dueDate">Sort by Due Date</option>
+                        <option value="priority">Sort by Priority</option>
+                        <option value="subject">Sort by Subject</option>
+                        <option value="createdAt">Sort by Created Date</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="homeworkCardsContainer" class="homework-cards"></div>
+
+            <div id="emptyState" class="empty-state" style="display:none;">
+                <i class="fas fa-inbox"></i>
+                <h3>No homework found</h3>
+                <p>Add your first homework assignment to get started!</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== ADD / EDIT MODAL ===== -->
+    <div class="modal-overlay" id="homeworkModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Homework</h2>
+                <button class="close-modal" id="closeModal"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="homeworkForm" class="modal-body">
+                <div class="form-group">
+                    <label for="homeworkTitle">Homework Title *</label>
+                    <input type="text" id="homeworkTitle" required placeholder="e.g., Complete Chapter 5 exercises">
+                </div>
+                <div class="form-group">
+                    <label for="homeworkSubject">Subject *</label>
+                    <select id="homeworkSubject" required>
+                        <option value="">Select Subject</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Science">Science</option>
+                        <option value="English">English</option>
+                        <option value="Social Studies">Social Studies</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="homeworkDescription">Description</label>
+                    <textarea id="homeworkDescription" rows="3" placeholder="Additional details or instructions..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="assignedDate">Assigned Date *</label>
+                        <input type="date" id="assignedDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dueDate">Due Date *</label>
+                        <input type="date" id="dueDate" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="priority">Priority *</label>
+                        <select id="priority" required>
+                            <option value="">Select Priority</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Status *</label>
+                        <select id="status" required>
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <i class="fas fa-save"></i><span>Save Homework</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Success!</span>
+        </div>
+    </div>
+
+    <!-- Single plain script — no modules needed -->
+    <script src="script.js"></script>
+</body>
+</html>
